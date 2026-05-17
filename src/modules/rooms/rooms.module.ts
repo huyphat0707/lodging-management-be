@@ -1,0 +1,17 @@
+import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { Room } from './entities/room.entity';
+import { RoomsService } from './services/rooms.service';
+import { RoomsController } from './controllers/rooms.controller';
+import { PropertiesModule } from '../properties/properties.module';
+
+@Module({
+  imports: [
+    TypeOrmModule.forFeature([Room]),
+    PropertiesModule,
+  ],
+  controllers: [RoomsController],
+  providers: [RoomsService],
+  exports: [RoomsService],
+})
+export class RoomsModule {}
